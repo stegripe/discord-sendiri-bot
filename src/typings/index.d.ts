@@ -57,10 +57,7 @@ export type CategoryMeta = {
 
 export type NonAbstractConstructor<R = unknown> = new (...args: any[]) => R;
 export type Constructor<R = unknown> =
-    | NonAbstractConstructor<R>
-    | (abstract new (
-          ...args: any[]
-      ) => R);
+    NonAbstractConstructor<R> | (abstract new (...args: any[]) => R);
 
 export type MethodDecorator<T, R> = (
     target: T,
